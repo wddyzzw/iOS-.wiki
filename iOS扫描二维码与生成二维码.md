@@ -1,9 +1,10 @@
-
 ##objective-c二维码的扫码与生成
 
-[toc]
+1. [扫描二维码](#1)
+2. [生成二维码](#2)
 
-####1.扫描二维码
+
+####<span id="1">1.扫描二维码</span>
 
 >获取输入设备（当前是摄像头）
 
@@ -88,7 +89,7 @@ maskView.layer.mask = shapeLayer;
 ```objective-c
 - (void)captureOutput:(AVCaptureOutput *)captureOutput didOutputMetadataObjects:(NSArray *)metadataObjects fromConnection:(AVCaptureConnection *)connection{
     if (metadataObjects.count > 0) {
-        //停止扫描（不停止有可能这个代理方法会执行多次）
+        //停止扫描（不停止有可能这个方法会执行好几次）
         [self.session stopRunning];
         //取出扫描到得数据
         AVMetadataMachineReadableCodeObject *obj = [metadataObjects lastObject];
@@ -99,7 +100,7 @@ maskView.layer.mask = shapeLayer;
 }
 ```
 
-####2.生成二维码
+####<span id="2">2.生成二维码</span>
 
 >二维码滤镜
 
@@ -133,4 +134,3 @@ CIImage *outputImage = [filter outputImage];
 //转成UIImage返回
 UIImage *image = [UIImage imageWithCIImage:outputImage];
 ```
-
