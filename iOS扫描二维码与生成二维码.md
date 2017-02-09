@@ -88,7 +88,7 @@ maskView.layer.mask = shapeLayer;
 ```objective-c
 - (void)captureOutput:(AVCaptureOutput *)captureOutput didOutputMetadataObjects:(NSArray *)metadataObjects fromConnection:(AVCaptureConnection *)connection{
     if (metadataObjects.count > 0) {
-        //停止扫描（不停止有可能这个方法会执行好几次）
+        //停止扫描（不停止有可能这个代理方法会执行多次）
         [self.session stopRunning];
         //取出扫描到得数据
         AVMetadataMachineReadableCodeObject *obj = [metadataObjects lastObject];
